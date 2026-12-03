@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Home Beast 90" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>Home Beast 90 Pro V5 — وحش البيت 90</title>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ==================== AUTH SCREEN ==================== -->
+<section id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-top-bar">
+      <span style="font-size:0.86rem; color:#86EFAC; font-weight:900;">☁️ Firebase Pro V5</span>
+      <button type="button" class="lang-btn" id="auth-lang-btn">English 🇬🇧</button>
+    </div>
+
+    <div class="auth-logo-wrap">
+      <img src="./icon-192.png" alt="Home Beast 90 Pro" class="auth-logo-img" />
+      <h1 class="auth-h1" id="auth-welcome"></h1>
+      <p class="auth-sub" id="auth-sub"></p>
+    </div>
+
+    <div class="auth-err" id="auth-err"></div>
+
+    <button type="button" class="google-btn" id="google-login-btn">
+      <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+        <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+        <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+      </svg>
+      <span id="google-btn-txt"></span>
+    </button>
+
+    <div class="auth-divider"><span id="auth-or-txt"></span></div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tab-btn-login"></button>
+      <button type="button" class="auth-tab" id="tab-btn-signup"></button>
+    </div>
+
+    <form id="auth-form">
+      <div class="field-box" id="name-field-wrap" style="display:none;">
+        <input type="text" id="auth-name" class="styled-input" autocomplete="name" />
+      </div>
+      <div class="field-box">
+        <input type="email" id="auth-email" class="styled-input" required autocomplete="email" />
+      </div>
+      <div class="field-box">
+        <input type="password" id="auth-pass" class="styled-input" required minlength="6" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="primary-btn btn-green" id="auth-submit-btn"></button>
+    </form>
+
+    <div style="text-align:center; margin-top:4px;">
+      <button type="button" class="link-btn" id="forgot-pass-btn"></button>
+    </div>
+
+    <button type="button" class="primary-btn btn-outline" id="guest-mode-btn" style="margin-top:10px; margin-bottom:0;"></button>
+  </div>
+</section>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="app-shell" style="display:none;">
+
+  <div id="install-banner"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <span class="sync-dot" id="sync-dot" title="Sync status"></span>
+          <div class="app-title" id="header-app-title">💪 Home Beast 90 Pro</div>
+          <span class="rank-pill" id="rank-pill">🔥 0</span>
+          <span class="streak-pill" id="streak-pill">🔥 0</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="lang-btn" id="voice-toggle-btn" title="Voice Coach" style="display:none;">🔇</button>
+          <button type="button" class="lang-btn" id="app-lang-btn">EN</button>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="overall-fill"></div></div>
+        <div class="progress-label" id="overall-label">0 / 90</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: TODAY -->
+    <section class="tab-view active" id="tab-today">
+      <div class="hero-card" id="hero-card">
+        <div class="day-nav-top">
+          <button type="button" class="nav-btn" id="prev-day-btn"></button>
+          <div class="day-center">
+            <div class="day-big" id="day-num-label"></div>
+            <span class="day-badge" id="day-theme-badge"></span>
+          </div>
+          <button type="button" class="nav-btn" id="next-day-btn"></button>
+        </div>
+        <div class="day-title" id="day-title"></div>
+        <p class="day-focus" id="day-focus"></p>
+        <div class="quote-strip" id="day-quote"></div>
+
+        <!-- Daily Energy Check-In -->
+        <div class="energy-strip">
+          <span id="energy-title-lbl" style="color:#E2E8F0; font-weight:900;"></span>
+          <div class="energy-pills">
+            <button type="button" class="en-btn" data-energy="high" id="en-high-btn"></button>
+            <button type="button" class="en-btn" data-energy="mid" id="en-mid-btn"></button>
+            <button type="button" class="en-btn" data-energy="low" id="en-low-btn"></button>
+          </div>
+        </div>
+
+        <div class="schedule-strip">
+          <span id="schedule-window-txt"></span>
+          <span id="schedule-countdown" style="color:#FDE047; font-weight:900;"></span>
+        </div>
+      </div>
+
+      <!-- Guided Live Workout Launcher -->
+      <button type="button" class="live-launch-btn" id="start-live-workout-btn"></button>
+
+      <!-- Built-in Quick Timer -->
+      <div class="timer-card">
+        <div class="timer-top">
+          <div>
+            <div style="font-size:1rem; font-weight:900; color:#E0E7FF;" id="timer-title-lbl"></div>
+            <div style="font-size:0.84rem; color:#CBD5E1;" id="timer-status"></div>
+          </div>
+          <div class="timer-display" id="timer-display">01:00</div>
+        </div>
+        <div class="timer-presets">
+          <button type="button" class="t-btn" data-sec="30">30</button>
+          <button type="button" class="t-btn" data-sec="45">45</button>
+          <button type="button" class="t-btn" data-sec="60">60</button>
+          <button type="button" class="t-btn" data-sec="90">90</button>
+          <button type="button" class="t-btn go" id="timer-toggle-btn"></button>
+          <button type="button" class="t-btn stop" id="timer-reset-btn"></button>
+        </div>
+      </div>
+
+      <!-- Workouts -->
+      <div class="section-card">
+        <div class="section-head">
+          <h3 class="section-title" id="workouts-title-lbl"></h3>
+          <span class="count-pill" id="workout-count">0 / 0</span>
+        </div>
+        <div style="font-size:0.88rem; color:#94A3B8; margin-bottom:12px;" id="rest-guide-line"></div>
+        <div id="workout-list"></div>
+      </div>
+
+      <!-- Daily Specific Gram-Scaled Meals -->
+      <div class="section-card">
+        <div class="section-head">
+          <h3 class="section-title" id="meals-title-lbl"></h3>
+          <span class="count-pill" id="meal-count">0 / 4</span>
+        </div>
+        <div id="today-menu-banner" style="background:#070B14; border:1.5px solid #334155; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:0.88rem;"></div>
+        <button type="button" class="act-btn" id="toggle-today-swaps" style="width:100%; margin-bottom:12px; text-align:center;"></button>
+        <div id="today-swaps-box" style="display:none; margin-bottom:12px;"></div>
+        <div id="today-meals-list"></div>
+      </div>
+
+      <!-- Hydration & Sleep -->
+      <div class="section-card">
+        <div class="section-head">
+          <h3 class="section-title" id="water-title-lbl"></h3>
+          <span class="count-pill" id="water-count">0 / 8</span>
+        </div>
+        <div class="cups-grid" id="water-cups"></div>
+        <div class="ex-card" id="sleep-card" style="--ex-color:#6366F1; margin-top:12px; margin-bottom:0;">
+          <div class="ex-row">
+            <div class="check-btn" id="sleep-check-btn">✓</div>
+            <div class="ex-body">
+              <div class="ex-name" id="sleep-title-lbl"></div>
+              <div style="font-size:0.86rem; color:#CBD5E1;" id="sleep-sub-lbl"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="complete-cta" id="complete-day-btn"></button>
+    </section>
+
+    <!-- TAB 2: 90 DAYS MAP + BADGES + SVG PROGRESS CHART -->
+    <section class="tab-view" id="tab-plan">
+      <div class="section-card">
+        <h3 class="section-title" id="plan-title-lbl" style="margin-bottom:6px;"></h3>
+        <p style="font-size:0.9rem; color:#CBD5E1; margin:0 0 14px;" id="plan-sub-lbl"></p>
+        <div class="phase-tabs">
+          <button type="button" class="phase-btn active" data-month="1" id="m1-btn"></button>
+          <button type="button" class="phase-btn" data-month="2" id="m2-btn"></button>
+          <button type="button" class="phase-btn" data-month="3" id="m3-btn"></button>
+        </div>
+        <div class="days-grid" id="days-grid"></div>
+      </div>
+
+      <!-- Achievements & Streak -->
+      <div class="section-card">
+        <h3 class="section-title" id="badges-title-lbl" style="margin-bottom:10px;"></h3>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+
+      <!-- Body Progress SVG Chart & Logs -->
+      <div class="section-card">
+        <h3 class="section-title" id="log-title-lbl" style="margin-bottom:10px;"></h3>
+        <div id="progress-chart-box" style="margin-bottom:12px;"></div>
+        <div class="form-grid">
+          <div class="field-box">
+            <label id="log-weight-lbl"></label>
+            <input type="number" step="0.1" id="log-weight" class="styled-input" placeholder="70" />
+          </div>
+          <div class="field-box">
+            <label id="log-waist-lbl"></label>
+            <input type="number" step="0.5" id="log-waist" class="styled-input" placeholder="82" />
+          </div>
+        </div>
+        <button type="button" class="primary-btn btn-green" id="save-log-btn"></button>
+        <div id="progress-history" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXERCISE LIBRARY + 32 COMIC GIFS + MUSCLE MAPS -->
+    <section class="tab-view" id="tab-library">
+      <div class="alert-note" id="lib-tip-box"></div>
+      <div class="filter-row" id="lib-filters"></div>
+      <div id="library-list"></div>
+    </section>
+
+    <!-- TAB 4: PRECISION GRAM NUTRITION + BODY FAT % -->
+    <section class="tab-view" id="tab-nutrition">
+      <div class="section-card">
+        <h3 class="section-title" id="nut-goal-title" style="margin-bottom:10px;"></h3>
+        <div class="mode-switch-3">
+          <button type="button" class="mode-btn" id="mode-bulk-btn"></button>
+          <button type="button" class="mode-btn" id="mode-cut-btn"></button>
+          <button type="button" class="mode-btn" id="mode-recomp-btn"></button>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="field-box" style="margin-bottom:0;">
+            <label id="weight-in-lbl"></label>
+            <input type="number" id="weight-input" class="styled-input" min="40" max="170" />
+          </div>
+          <div class="field-box" style="margin-bottom:0;">
+            <label id="height-in-lbl"></label>
+            <input type="number" id="height-input" class="styled-input" min="130" max="220" />
+          </div>
+          <div class="field-box" style="margin-bottom:0;">
+            <label id="age-in-lbl"></label>
+            <input type="number" id="age-input" class="styled-input" min="15" max="75" />
+          </div>
+          <div class="field-box" style="margin-bottom:0;">
+            <label id="waist-nut-lbl"></label>
+            <input type="number" id="waist-nut-input" class="styled-input" min="55" max="160" />
+          </div>
+        </div>
+
+        <div class="macro-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="calc-cals" style="color:#FDE047;">2600</div>
+            <div class="stat-lbl" id="calc-cals-lbl"></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="calc-protein" style="color:#22C55E;">140g</div>
+            <div class="stat-lbl" id="calc-protein-lbl"></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="calc-carbs" style="color:#38BDF8;">330g</div>
+            <div class="stat-lbl" id="calc-carbs-lbl"></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="calc-fats" style="color:#F59E0B;">60g</div>
+            <div class="stat-lbl" id="calc-fats-lbl"></div>
+          </div>
+        </div>
+        <div class="macro-grid" style="margin-top:8px;">
+          <div class="stat-box">
+            <div class="stat-val" id="calc-bf" style="color:#FB7185;">16%</div>
+            <div class="stat-lbl" id="calc-bf-lbl"></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="calc-lean" style="color:#A78BFA;">58.8 kg</div>
+            <div class="stat-lbl" id="calc-lean-lbl"></div>
+          </div>
+        </div>
+        <div class="stat-box" style="margin-top:8px;">
+          <div class="stat-val" id="calc-water" style="color:#7DD3FC;">3.0 L</div>
+          <div class="stat-lbl" id="calc-water-lbl"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title" id="weekly-menus-title" style="margin-bottom:10px;"></h3>
+        <div id="food-swaps-nut-box" style="margin-bottom:12px;"></div>
+        <div id="weekly-menus-preview"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PROFILE, CLOUD SYNC & SCHEDULE -->
+    <section class="tab-view" id="tab-settings">
+      <div class="section-card">
+        <h3 class="section-title" id="account-title-lbl" style="margin-bottom:10px;"></h3>
+        <div class="user-profile-banner">
+          <div class="user-avatar" id="user-avatar">💪</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:1.05rem; font-weight:900; color:#fff;" id="profile-name">Guest</div>
+            <div style="font-size:0.84rem; color:#94A3B8; overflow:hidden; text-overflow:ellipsis;" id="profile-email"></div>
+            <div style="font-size:0.82rem; color:#86EFAC; margin-top:2px;" id="profile-sync-status"></div>
+          </div>
+        </div>
+        <button type="button" class="primary-btn btn-danger" id="signout-btn" style="display:none;"></button>
+        <button type="button" class="primary-btn btn-green" id="guest-login-cta" style="display:none;"></button>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title" id="sched-title-lbl" style="margin-bottom:6px;"></h3>
+        <p style="font-size:0.9rem; color:#CBD5E1; margin:0 0 14px;" id="sched-sub-lbl"></p>
+        <div class="form-grid">
+          <div class="field-box">
+            <label id="start-time-lbl"></label>
+            <input type="time" id="start-time-input" class="styled-input" />
+          </div>
+          <div class="field-box">
+            <label id="end-time-lbl"></label>
+            <input type="time" id="end-time-input" class="styled-input" />
+          </div>
+        </div>
+        <button type="button" class="primary-btn btn-green" id="save-sched-btn"></button>
+        <button type="button" class="primary-btn btn-blue" id="enable-notif-btn"></button>
+        <button type="button" class="primary-btn btn-amber" id="download-ics-btn"></button>
+        <div class="alert-note" id="ics-note-box" style="margin-top:8px; margin-bottom:0;"></div>
+      </div>
+
+      <div class="section-card">
+        <button type="button" class="primary-btn btn-outline" id="backup-btn"></button>
+        <button type="button" class="primary-btn btn-danger" id="reset-btn"></button>
+        <div style="text-align:center; margin-top:8px;">
+          <a href="./privacy.html" id="privacy-link" style="color:#7DD3FC; font-size:0.88rem; font-weight:800;"></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GUIDED LIVE WORKOUT PLAYER MODAL ==================== -->
+  <div class="modal-backdrop" id="live-player-modal">
+    <div class="player-card">
+      <div class="player-top">
+        <span style="font-size:0.86rem; color:#7DD3FC; font-weight:900;" id="player-ex-progress">1 / 6</span>
+        <button type="button" class="lang-btn" id="player-hype-btn" style="background:rgba(250,204,21,0.2); border-color:#FDE047; color:#FDE047;">🎤</button>
+        <button type="button" class="lang-btn" id="player-close-btn">✕</button>
+      </div>
+
+      <h3 style="margin:0 0 6px; font-size:1.2rem; color:#fff;" id="player-ex-name"></h3>
+      <span class="player-set-badge" id="player-set-badge">Set 1 / 3</span>
+
+      <img id="player-gif-img" class="player-gif" src="" alt="Exercise Animation" />
+
+      <!-- Live Motivational Coach Subtitle -->
+      <div class="coach-bubble" id="player-coach-line">🔥</div>
+
+      <!-- Active Set Mode -->
+      <div id="player-active-box">
+        <div style="font-size:0.92rem; color:#FDE047; margin-bottom:8px;" id="player-target-reps"></div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field-box" style="margin-bottom:0;">
+            <label id="player-reps-lbl">Reps</label>
+            <input type="number" id="player-reps-in" class="styled-input" min="1" max="200" value="12" />
+          </div>
+          <div class="field-box" style="margin-bottom:0;">
+            <label id="player-wt-lbl">Weight (kg)</label>
+            <input type="number" step="0.5" id="player-wt-in" class="styled-input" min="0" max="150" value="0" />
+          </div>
+        </div>
+        <button type="button" class="primary-btn btn-green" id="player-finish-set-btn" style="font-size:1.02rem; padding:13px;"></button>
+      </div>
+
+      <!-- Rest Countdown Mode -->
+      <div id="player-rest-box" class="player-rest-box" style="display:none;">
+        <div style="font-size:0.92rem; color:#BAE6FD; font-weight:900;" id="player-rest-title"></div>
+        <div class="player-rest-num" id="player-rest-timer">01:00</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:7px; margin-top:10px;">
+          <button type="button" class="t-btn" id="player-rest-minus">-10s</button>
+          <button type="button" class="t-btn" id="player-rest-plus">+15s</button>
+          <button type="button" class="t-btn go" id="player-rest-skip">⏭️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Modal -->
+  <div class="modal-backdrop" id="win-modal">
+    <div class="modal-card">
+      <div style="font-size:3.2rem; line-height:1;">🏆</div>
+      <h3 class="modal-title" id="win-title"></h3>
+      <p class="modal-text" id="win-text"></p>
+      <button type="button" class="primary-btn btn-green" id="win-next-btn"></button>
+      <button type="button" class="primary-btn btn-outline" id="win-close-btn"></button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" class="bnav-btn active" data-tab="today"><span class="ico">🔥</span><span id="nav-today-lbl"></span></button>
+    <button type="button" class="bnav-btn" data-tab="plan"><span class="ico">📅</span><span id="nav-plan-lbl"></span></button>
+    <button type="button" class="bnav-btn" data-tab="library"><span class="ico">📖</span><span id="nav-lib-lbl"></span></button>
+    <button type="button" class="bnav-btn" data-tab="nutrition"><span class="ico">🥗</span><span id="nav-nut-lbl"></span></button>
+    <button type="button" class="bnav-btn" data-tab="settings"><span class="ico">👤</span><span id="nav-set-lbl"></span></button>
+  </nav>
+
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
